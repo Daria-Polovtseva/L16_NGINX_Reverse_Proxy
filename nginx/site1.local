@@ -1,0 +1,20 @@
+server {
+    listen 80;
+    server_name site1.local;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name site1.local;
+
+    ssl_certificate /etc/nginx/ssl/site1.local.crt;
+    ssl_certificate_key /etc/nginx/ssl/site1.local.key;
+
+    root /var/www/site1.local;
+    index index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
